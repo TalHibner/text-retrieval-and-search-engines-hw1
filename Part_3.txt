@@ -1,0 +1,71 @@
+=== Part 3.1: Top 10 Highest Document Frequency Terms ===
+
+the: 242066
+of: 238931
+in: 236963
+a: 236962
+and: 236669
+to: 235719
+for: 219078
+said: 218300
+on: 213234
+that: 204380
+
+=== Part 3.2: Top 10 Lowest Document Frequency Terms ===
+
+memphia: 1
+platinumhaired: 1
+platinumsellers: 1
+fiverecord: 1
+conomination: 1
+specifially: 1
+indescretion: 1
+phofo: 1
+whitewigged: 1
+metroiii: 1
+
+=== Part 3.3: Analysis of Differences Between High and Low DF Terms ===
+
+HIGH DF TERMS (Most Frequent):
+- Characteristics: These are primarily STOP WORDS (the, of, in, a, and, to, for, said, on, that)
+- They appear in nearly all documents (~240,000 out of 242,918 documents)
+- These are function words with little semantic meaning
+- They provide grammatical structure but minimal content information
+- In a real IR system, these would typically be removed during preprocessing
+
+LOW DF TERMS (Least Frequent):
+- Characteristics: These are very specific, rare terms (proper nouns, technical terms, typos)
+- They appear in only 1 document each
+- These are highly distinctive and content-bearing
+- Examples include misspellings, rare names, or very specific terminology
+- These terms are most useful for distinguishing between documents
+
+WHY THE DIFFERENCES:
+- No preprocessing was performed (no stop word removal, no stemming) as instructed
+- Natural language follows Zipf's law: few words are very common, most words are rare
+- High DF terms have low discriminative power (appear everywhere)
+- Low DF terms have high discriminative power (uniquely identify content)
+
+=== Part 3.4: Two Terms with Similar DF That Co-occur ===
+
+TERM 1: 'platinumhaired'
+Document Frequency: 1
+
+TERM 2: 'platinumsellers'
+Document Frequency: 1
+
+CO-OCCURRENCE:
+Both terms appear together in 1 documents
+Sample documents (first 10): AP880222-0003
+
+HOW WE FOUND THEM:
+1. Sorted all terms by document frequency
+2. For each term, looked at nearby terms with similar DF (within 10%)
+3. Checked if their posting lists have common documents (intersection)
+4. Selected the first pair that co-occurs in at least one document
+
+CHARACTERISTICS:
+- Both terms have similar document frequencies (1 vs 1)
+- This suggests they have similar levels of specificity/rarity
+- Their co-occurrence indicates they may be semantically related
+- They might be related concepts, synonyms, or terms from the same domain
